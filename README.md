@@ -6,7 +6,7 @@ One API key for nine sports. Stats, play-by-play, sportsbook odds and player pro
 
 **Server:** `https://mcp.sportsdatahq.com/mcp`. One connector covers every sport: it finds the right tool for a question and runs it. For one sport's tools directly, add the sport to the path, for example `https://mcp.sportsdatahq.com/mcp/nba`.
 
-**Key:** free, 1,000 credits a month, no card: [create an account](https://app.sportsdatahq.com/signup?utm_source=github&utm_medium=readme&utm_campaign=sportsdatahq-mcp). Claude and ChatGPT ask you to sign in on the first call; other clients pass the key as an `x-api-key` header or `?key=`.
+**Key:** free, 1,000 credits a month, no card: [create an account](https://app.sportsdatahq.com/signup?utm_source=github&utm_medium=readme&utm_campaign=sportsdatahq-mcp). Claude and ChatGPT ask you to sign in on the first call; other clients that cannot sign in pass the key as an `x-api-key` header, read from the environment variable `SDHQ_API_KEY` (see [llms-install.md](llms-install.md)). Never put a key in a URL or paste it into a chat with an AI assistant.
 
 ## Connect
 
@@ -19,7 +19,7 @@ claude mcp add --transport http sportsdatahq https://mcp.sportsdatahq.com/mcp
 Cursor, VS Code, Claude Desktop and other clients:
 
 ```json
-{ "mcpServers": { "sportsdatahq": { "url": "https://mcp.sportsdatahq.com/mcp?key=YOUR_API_KEY" } } }
+{ "mcpServers": { "sportsdatahq": { "url": "https://mcp.sportsdatahq.com/mcp" } } }
 ```
 
 REST: `POST https://api.sportsdatahq.com/v1/<sport>/<tool>` with your key in the `x-api-key` header. `GET https://api.sportsdatahq.com/v1/sports` lists the sports.
