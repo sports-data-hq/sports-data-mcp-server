@@ -1,0 +1,14 @@
+{
+  "name": "sportsdatahq",
+  "version": "1.0.0",
+  "description": "Sports data for 9 sports from one hosted MCP server: NHL, NFL, NBA, MLB, soccer, tennis, golf, UFC and cricket.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "sportsdatahq": {
+      "httpUrl": "https://mcp.sportsdatahq.com/mcp",
+      "headers": {
+        "x-api-key": "${SPORTSDATAHQ_API_KEY}"
+      }
+    }
+  }
+}
